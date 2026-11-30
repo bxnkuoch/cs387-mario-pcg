@@ -1,0 +1,8 @@
+# compiled output
+bin/
+out/
+*.class
+
+# IntelliJ settings
+.idea/
+*.iml
