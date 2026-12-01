@@ -103,3 +103,9 @@ For 20 levels (200 x 16, seeds 388 to 407):
 - Levels have 1 to 19 enemies and 0 to 8 gaps.
 
 The numbers for each level are in levels/DBGP/metrics.csv.
+
+## Third-party code and assets
+
+We did not use any external libraries. Our own code is `src/levelGenerators/grammar/LevelGenerator.java` and `src/GenerateLevels.java`; everything else comes from:
+- Mario AI Framework by Ahmed Khalifa (https://github.com/amidos2006/Mario-AI-Framework), including its engine, sprites, and example levels
+- Robin Baumgarten's A* agent (bundled with the framework), used unchanged to check that levels can be finished
