@@ -5,6 +5,7 @@ A procedural level generator for the Mario framework. It uses a grammar to build
 - Generator: `src/levelGenerators/grammar/LevelGenerator.java`
 - Driver: `src/GenerateLevels.java`
 - 20 generated levels: `levels/DBGP/`
+- Full write-up (method, design choices, results): [`DESCRIPTION.MD`](DESCRIPTION.MD)
 
 ## Approach
 
@@ -56,6 +57,10 @@ Play a level: set the level path in `src/PlayLevel.java` (it currently points to
 java -cp bin PlayLevel
 ```
 
+By default, `PlayLevel` has the A* agent play the level with graphics on, so you can watch it finish.
+To play the level yourself (arrow keys to move, `S` to jump, hold `A` to run or shoot fireballs as Fire Mario), comment out the `runGame(...)` line
+in `src/PlayLevel.java`, uncomment the `playGame(...)` line above it, recompile, and run again.
+
 In IntelliJ: it's easiest to open the repository root, mark `src` as Sources, set the run configuration's
 working directory to the repository root, and simply run `GenerateLevels` or `PlayLevel`.
 
@@ -64,3 +69,9 @@ working directory to the repository root, and simply run `GenerateLevels` or `Pl
 Level `i` uses seed `387 + i`, so running `GenerateLevels` with the defaults gives the same 20 levels.
 Expected output: every level shows `A*=WIN (rerun WIN)`, and the variety score is `11.0%`.
 Per-level results are saved in `levels/DBGP/metrics.csv`.
+
+## Third-party code and assets
+
+We did not use any external libraries. Our own code is `src/levelGenerators/grammar/LevelGenerator.java` and `src/GenerateLevels.java`; everything else comes from:
+- Mario AI Framework by Ahmed Khalifa (https://github.com/amidos2006/Mario-AI-Framework), including its engine, sprites, and example levels
+- Robin Baumgarten's A* agent (bundled with the framework), used unchanged to check that levels can be finished
